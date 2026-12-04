@@ -144,7 +144,7 @@ if ($time_period == 'yearly') {
               <div class="card-body p-2">
                 <div class="row text-center">
                   <div class="col">
-                    <a href="/dashboard/transaction/add.htm" class="text-decoration-none">
+                    <a href="/dashboard/transaction/new/add.htm" class="text-decoration-none">
                       <div class="quick-action">
                         <span data-feather="plus-circle" class="text-primary"></span>
                         <p class="mt-1 mb-0">Add Transaction</p>
