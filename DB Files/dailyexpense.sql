@@ -27,9 +27,11 @@ CREATE TABLE `transactions` (
   `transaction_id` int(20) NOT NULL AUTO_INCREMENT,
   `user_id` varchar(15) NOT NULL,
   `date` date NOT NULL,
+  `description` TEXT NULL,
+  `tags` TEXT NULL,
   `category_id` int(11) NOT NULL,
   `account_id` INT NOT NULL,
-  `value` int(20) NOT NULL,
+  `value` double not null,
 
   PRIMARY KEY (`transaction_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=latin1;
@@ -89,7 +91,8 @@ INSERT INTO `category` (`category_name`, `user_id`, `income`, `expense`, `active
 ('Electricity', 0, 0, 1, 1),
 ('Bonus', 0, 1, 0, 1),
 ('Other', 0, 1, 1, 1),
-('Internal Transfer', 0, 1, 1, 1);
+('Internal Transfer', 0, 1, 1, 1),
+('Current Value', 0, 1, 1, 0);
 
 -- --------------------------------------------------------
 

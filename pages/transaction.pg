@@ -1,10 +1,11 @@
 <?php
 
-$start_date = date("Y-m-d",strtotime(date("Y-m-d")) - 60*60*24*7);
-$end_date = date("Y-m-d");
+$start_date = date("Y-m-d",strtotime(date("Y-m-")."01"));
+$end_date = date("Y-m-d",strtotime("+1 month",strtotime(date("Y-m-")."01")) - 60*60*24);
 
 if(isset($_POST['start_date'])) $start_date = $con->real_escape_string($_POST['start_date']);
 if(isset($_POST['end_date'])) $end_date = $con->real_escape_string($_POST['end_date']);
+if(isset($_GET['value'])) $trans_account = $con->real_escape_string($_GET['value']);
 
 ?>
 
@@ -15,7 +16,7 @@ if(isset($_POST['end_date'])) $end_date = $con->real_escape_string($_POST['end_d
         
         <!-- Date Filter Form -->
         <div class="row justify-content-center mb-4">
-          <div class="col-md-6">
+          <div class="col-md-8">
             <form method="POST" action="">
               <div class="form-row">
                 <div class="col">
@@ -27,6 +28,11 @@ if(isset($_POST['end_date'])) $end_date = $con->real_escape_string($_POST['end_d
                 <div class="col">
                   <button type="submit" class="btn btn-primary btn-block">Filter</button>
                 </div>
+                <?php
+                  if(isset($trans_account)){
+                      echo "<div class=\"col\"><a href=\"/dashboard/transaction/".$trans_account."/add.htm\" class=\"btn btn-primary btn-block\">Add Transaction</a></div>";
+                  }
+                ?>
               </div>
             </form>
           </div>
@@ -37,22 +43,34 @@ if(isset($_POST['end_date'])) $end_date = $con->real_escape_string($_POST['end_d
             <table class="table table-hover table-bordered table-sm">
               <thead>
                 <tr class="text-center">
-                  <th>Date</th>
+                  <th>Account Type</th>
+                  <th>Account Name</th>
                   <th>Expense Category</th>
+                  <th>Date</th>
+                  <th>Description</th>
                   <th>Amount</th>
                   <th colspan="2">Action</th>
                 </tr>
               </thead>
 
               <?php
+              $acc = " and at.pl=1";
+              if(isset($_GET['value'])){
+                
+                $acc = " and a.account_id=".$trans_account;
+              }              
               // Modify the query to include date filtering
               $query = "
                 select
                   t.*,
-                  c.category_name as category
+                  c.category_name as category,
+                  a.account_name as accountname,
+                  at.type_name as accounttype
                 from
                   transactions as t
                   inner join category as c on c.category_id = t.category_id
+                  inner join accounts as a on a.account_id = t.account_id
+                  inner join account_type as at on at.type_id = a.account_type".$acc."
                 where
                   t.user_id = '".$userid."'
                   and t.date between '".$start_date."' and '".$end_date."'
@@ -63,8 +81,11 @@ if(isset($_POST['end_date'])) $end_date = $con->real_escape_string($_POST['end_d
               ?>
 
               <tr>
-                <td><?php echo $row['date']; ?></td>
+                <td><?php echo $row['accounttype']; ?></td>
+                <td><?php echo $row['accountname']; ?></td>
                 <td><?php echo $row['category']; ?></td>
+                <td><?php echo $row['date']; ?></td>
+                <td><?php echo $row['description']; ?></td>
                 <td><?php echo $row['value']; ?></td>
                 <td class="text-center">
                   <a href="/dashboard/transaction/edit/<?php echo $row['transaction_id']; ?>.htm" class="btn btn-primary btn-sm" style="border-radius:0%;">Edit</a>
