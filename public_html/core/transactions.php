@@ -40,7 +40,7 @@ switch($act){
         break;
 
     case 'add':
-        $sql = "INSERT INTO transactions (user_id, account_id, date, description, category_id, value) VALUES ('".$userid."','".$trans_account."','".$trans_date."',".$trans_desc.",'".$trans_category."', '".$trans_amount."')";
+        $sql = "INSERT INTO transactions (user_id, account_id, date, description, category_id, value) VALUES ('".$userid."','".$trans_account."','".$trans_date."','".$trans_desc."','".$trans_category."', '".$trans_amount."')";
         break;
     
     case 'edit':
@@ -56,12 +56,12 @@ switch($act){
 if ($con_update->query($sql)) {
     echo "Records were updated successfully.";
 } else {
-    echo "ERROR: Could not able to execute ".$sql."<br />" . $con->error();
+    echo "ERROR: Could not able to execute ".$sql."<br />" . $con_update->error;
 }
 
 /*print_r($_POST);
 echo $sql;*/
 
-header("location: /dashboard/".$trans_account."/transaction.htm");
+header("location: /dashboard/".$trans_account."/transactions.htm");
 
 ?>

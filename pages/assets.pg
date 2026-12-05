@@ -47,9 +47,9 @@ if(isset($_POST['end_date'])) $end_date = $con->real_escape_string($_POST['end_d
                   t.account_id,
                   a.account_name as accountname,
                   at.type_name as accounttype,
-                  t.date, 
+                  x.date, 
                   t.user_id, 
-                  round(t.value,2) as value
+                  sum(round(t.value,2)) as value
                 from
                   transactions as t
                   inner join (
@@ -61,7 +61,7 @@ if(isset($_POST['end_date'])) $end_date = $con->real_escape_string($_POST['end_d
                       transactions as t
                       inner join accounts as a on t.account_id = a.account_id
                       inner join account_type as at on a.account_type = at.type_id and pl = 0
-                      inner join category as c on c.category_id = t.category_id and category_name = 'Current Value'
+                      inner join category as c on c.category_id = t.category_id
                     where
                       date <= '".$end_date."'
                       and t.user_id = '".$userid."'
@@ -71,9 +71,15 @@ if(isset($_POST['end_date'])) $end_date = $con->real_escape_string($_POST['end_d
                   ) as x on 
                     x.user_id = t.user_id
                     and x.account_id = t.account_id
-                    and x.date = t.date
+                    and x.date >= t.date
                   inner join accounts as a on a.account_id = t.account_id
                   inner join account_type as at on at.type_id = a.account_type
+                group by
+                  t.account_id,
+                  a.account_name,
+                  at.type_name,
+                  x.date, 
+                  t.user_id
                 order by
                 at.type_name,  
                 a.account_name";
