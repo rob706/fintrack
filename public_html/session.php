@@ -1,6 +1,5 @@
 <?php
 @include_once("./core/config.php");
-@include_once("./config.php");
 session_start();
 if(!isset($_SESSION["email"])){
   header("Location: /login.php");
