@@ -41,7 +41,7 @@ $page = "../pages/".$pg.".pg";
         <a href="/dashboard" class="list-group-item list-group-item-action <?php if($pg=="dashboard") echo "sidebar-active"; ?>">
           <span data-feather="home"></span> Dashboard
         </a>
-        <?php /*<a href="/dashboard/assets.htm" class="list-group-item list-group-item-action <?php if($pg=="assets" || $pg=="manage_assets") echo "sidebar-active"; ?>">
+        <a href="/dashboard/assets.htm" class="list-group-item list-group-item-action <?php if($pg=="assets" || $pg=="manage_assets") echo "sidebar-active"; ?>">
           <span data-feather="home"></span> Assets
         </a>
         <a href="/dashboard/transaction.htm" class="list-group-item list-group-item-action <?php if($pg=="transaction" || ($pg=="manage_transaction" && isset($_GET['act']))) echo "sidebar-active"; ?>">
