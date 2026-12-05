@@ -97,7 +97,8 @@ switch($act){
                                     <?php
                                     } else {
                                         $cat = $q_accounts->fetch_assoc();
-                                        echo $cat['account_name'];
+                                        echo $cat['account_name']."<br>
+                                        <input type=\"hidden\" name=\"trans_account\" value=\"".$trans_account."\">";
                                     }
                                     ?>
                                 </div>
