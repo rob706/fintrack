@@ -36,7 +36,7 @@ $act = $_POST['act'];
 
 switch($act){
     default:
-        header("location: /dashboard/transactions.htm");
+        header("location: /dashboard/transaction.htm");
         break;
 
     case 'add':
