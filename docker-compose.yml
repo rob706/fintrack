@@ -1,0 +1,37 @@
+services:
+  app:
+    build: ./php
+    container_name: php_fpm
+    volumes:
+      - ./public_html:/var/www/html
+      - ./pages:/var/www/pages
+      - ./core:/var/www/core
+    depends_on:
+      - db
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_server
+    ports:
+      - "127.0.2.1:80:80"
+    volumes:
+      - ./public_html:/var/www/html
+      - ./pages:/var/www/pages
+      - ./core:/var/www/core
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+  db:
+    image: mysql:8
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: dailyexpense
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    volumes:
+      - ./.docker/setup.sql:/docker-entrypoint-initdb.d/setup.sql
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

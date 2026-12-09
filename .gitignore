@@ -5,3 +5,5 @@ public_html/uploads/*
 
 uploads/*
 !uploads/info.txt
+
+local/*

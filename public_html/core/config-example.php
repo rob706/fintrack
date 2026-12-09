@@ -7,8 +7,8 @@ $db_name = "dailyexpense";
 
 ## Credentials for Update User
 
-$db_update_user = "root";
-$db_update_pass = "";
+$db_update_user = "user";
+$db_update_pass = "password";
 
 ## Credentials for Read Only User
 
