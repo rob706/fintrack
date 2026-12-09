@@ -1,5 +1,5 @@
 <?php
-
+ob_start();
 @include_once("../session.php");
 
 if(!isset($_POST['act'])) header("location: /dashboard/transaction.htm");
@@ -63,5 +63,5 @@ if ($con_update->query($sql)) {
 echo $sql;*/
 
 header("location: /dashboard/".$trans_account."/transactions.htm");
-
+ob_end_flush();
 ?>
