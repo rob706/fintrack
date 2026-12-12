@@ -2,7 +2,7 @@
 
 ## Database Details
 
-$db_server = "localhost";
+$db_server = "db";
 $db_name = "dailyexpense";
 
 ## Credentials for Update User
