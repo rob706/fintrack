@@ -43,11 +43,6 @@ if($trans_account != "new"){
 
 $q_accounts = $con->query("select a.account_id, a.account_name from accounts as a inner join account_type as at on a.account_type = at.type_id where user_id = ".$userid."".$acc." order by account_name");
 
-if($q_accounts->num_rows == 0){
-    header("location: /dashboard/");
-    exit();
-}
-
 $q_oth = $con->query("select category_id, category_name from category where category_name='Other' and active = 1 order by category_name");
 
 $oth = $q_oth->fetch_assoc();
@@ -70,6 +65,9 @@ switch($act){
 ?>
 
                 <h3 class="mt-4 text-center"><?php echo $action; ?> Transaction</h3>
+                <?php if($q_accounts->num_rows == 0){
+                    ?><h4 class="mt-5 text-center">No Accounts have been added, please add an account to continue</h4><?php
+                } ?>
                 <hr>
                 <div class="row ">
 
