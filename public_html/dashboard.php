@@ -1,4 +1,5 @@
 <?php
+ob_start();
 @require_once("./session.php");
 
 
@@ -134,3 +135,4 @@ $page = "../pages/".$pg.".pg";
   
 </body>
 </html>
+<?php ob_end_flush(); ?>
